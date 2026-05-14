@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>1ER_EXAM_PARCIAL_PW_II</title>
+</head>
+<body>
+
+    <h1>Sistema de Calificaciones</h1>
+    <p>Ingrese las 5 notas del estudiante:</p>
+
+    <input type="number" id="n1" placeholder="Nota 1" min="0" max="20"><br><br>
+    <input type="number" id="n2" placeholder="Nota 2" min="0" max="20"><br><br>
+    <input type="number" id="n3" placeholder="Nota 3" min="0" max="20"><br><br>
+    <input type="number" id="n4" placeholder="Nota 4" min="0" max="20"><br><br>
+    <input type="number" id="n5" placeholder="Nota 5" min="0" max="20"><br><br>
+
+    <button onclick="calcular()">Calcular Resultado</button>
+
+    <h2 id="resultado"></h2>
+    <h3 id="estado"></h3>
+
+    <script>
+        function calcular() {
+            // Obtener valores
+            let nota1 = parseFloat(document.getElementById('n1').value);
+            let nota2 = parseFloat(document.getElementById('n2').value);
+            let nota3 = parseFloat(document.getElementById('n3').value);
+            let nota4 = parseFloat(document.getElementById('n4').value);
+            let nota5 = parseFloat(document.getElementById('n5').value);
+
+            // Validar que sean números
+            if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(nota4) || isNaN(nota5)) {
+                alert("Por favor, ingrese las 5 notas.");
+                return;
+            }
+
+            // Calcular promedio
+            let promedio = (nota1 + nota2 + nota3 + nota4 + nota5) / 5;
+            document.getElementById('resultado').innerText = "Promedio: " + promedio.toFixed(2);
+
+            // Determinar estado según tabla del examen [cite: 32]
+            let estadoTexto = "";
+            if (promedio >= 18 && promedio <= 20) {
+                estadoTexto = "Estado: Excelente";
+            } else if (promedio >= 14 && promedio < 18) {
+                estadoTexto = "Estado: Bueno";
+            } else if (promedio >= 11 && promedio < 14) {
+                estadoTexto = "Estado: Regular";
+            } else if (promedio >= 0 && promedio < 11) {
+                estadoTexto = "Estado: Malo";
+            } else {
+                estadoTexto = "Error en las notas";
+            }
+
+            document.getElementById('estado').innerText = estadoTexto;
+        }
+    </script>
+
+</body>
+</html>
